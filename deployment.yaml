@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-python-app
+  namespace: test
+  labels:
+    app: otel-python-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: otel-python-app
+  template:
+    metadata:
+      labels:
+        app: otel-python-app
+    spec:
+      containers:
+      - name: python-app
+        image: otel-python-app:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        # Point to the collector service defined in the user's request
+        # Service Name: opentelemetry-collector
+        # Port: 4317 (gRPC)
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://opentelemetry-collector:4317"
+        - name: OTEL_SERVICE_NAME
+          value: "python-otel-demo-service"
