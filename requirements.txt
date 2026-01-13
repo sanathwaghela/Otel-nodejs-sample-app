@@ -1,0 +1,6 @@
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp
+grpcio
+protobuf
+setuptools
