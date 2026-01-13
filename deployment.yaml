@@ -27,3 +27,7 @@ spec:
           value: "http://opentelemetry-collector:4317"
         - name: OTEL_SERVICE_NAME
           value: "python-otel-demo-service"
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
