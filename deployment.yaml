@@ -1,33 +1,34 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: otel-python-app
-  namespace: test
+  name: express-server
+  namespace: application
   labels:
-    app: otel-python-app
+    app: application
+    component: express-server
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: otel-python-app
+      app: application
   template:
     metadata:
       labels:
-        app: otel-python-app
+        app: application
+      annotations:
+        # Enable Node.js auto-instrumentation
+        instrumentation.opentelemetry.io/inject-nodejs: "true"
+        instrumentation.opentelemetry.io/name: "nodejs-instrumentation"
     spec:
       containers:
-      - name: python-app
-        image: otel-python-app:latest
-        imagePullPolicy: IfNotPresent
-        env:
-        # Point to the collector service defined in the user's request
-        # Service Name: opentelemetry-collector
-        # Port: 4317 (gRPC)
-        - name: OTEL_EXPORTER_OTLP_ENDPOINT
-          value: "http://opentelemetry-collector:4317"
-        - name: OTEL_SERVICE_NAME
-          value: "python-otel-demo-service"
-        ports:
-        - containerPort: 8080
-          name: http
-          protocol: TCP
+        - name: express-server
+          image: us-central1-docker.pkg.dev/project-ee3faec9-ce72-4cd5-9f8/otel-sample-repo/otel-sample-app:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "128m"
+              memory: "256Mi"
+            limits:
+              cpu: "128m"
+              memory: "256Mi"
