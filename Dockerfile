@@ -1,12 +1,10 @@
-FROM node:18-slim
-
-# Install curl for debugging
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+FROM node:18-alpine
 
 WORKDIR /app
 
 COPY package.json .
-RUN npm install
+RUN apk add --no-cache curl
+RUN npm install 
 
 COPY index.js .
 
