@@ -56,7 +56,7 @@ app.get('/', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// 2. Fibonacci (CPU intensive) - FIXED: Use iterative approach for large n
+// 2. Fibonacci (CPU intensive) 
 app.get('/fibonacci/:n', (req, res) => {
     const n = parseInt(req.params.n);
     if (isNaN(n) || n < 0) {
