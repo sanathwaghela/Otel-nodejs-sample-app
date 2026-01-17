@@ -1,10 +1,12 @@
-FROM python:3.10-slim
+FROM node:18-alpine
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY package.json .
+RUN npm install
 
-COPY main.py .
+COPY index.js .
 
-CMD ["python", "main.py"]
+EXPOSE 3000
+
+CMD ["node", "index.js"]
